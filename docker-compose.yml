@@ -2,4 +2,3 @@ services:
   app:
     build:
       context: .
-    container_name: coloide-telemetry
