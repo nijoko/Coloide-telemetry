@@ -7,3 +7,5 @@ Basic repository with a minimal Docker configuration.
 ```bash
 docker compose up --build
 ```
+
+> Note: this is a placeholder setup. The container stays alive with `sleep infinity` until real application files/processes are added.
