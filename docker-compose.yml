@@ -45,11 +45,10 @@ services:
   openvpn-client:
     image: alpine:latest
     container_name: cloudconnexa_vpn
+    network_mode: host
     privileged: true          # <--- añade esta línea
     cap_add:
       - NET_ADMIN
-    devices:
-      - /dev/net/tun:/dev/net/tun
     restart: unless-stopped
     volumes:
       - ./key.ovpn:/etc/openvpn/key.ovpn:ro
