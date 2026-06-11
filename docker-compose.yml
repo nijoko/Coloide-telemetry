@@ -41,8 +41,7 @@ services:
     volumes:
       - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
     restart: unless-stopped
-      # 1. Definición del contenedor VPN (el cliente)
-  services:
+
   openvpn-client:
     image: dperson/openvpn-client:latest
     container_name: cloudconnexa_vpn
