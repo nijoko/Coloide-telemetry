@@ -12598,3 +12598,350 @@ To fix this, use `chmod 0700 /mosquitto/passwd`.
 1780620966: Client coloide_simulator [172.18.0.1:36036] disconnected: connection closed by client.
 1780622448: mosquitto version 2.1.2 terminating
 1780622448: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781151630: mosquitto version 2.1.2 starting
+1781151630: Config loaded from /mosquitto/config/mosquitto.conf.
+1781151630: Bridge support available.
+1781151630: Persistence support available.
+1781151630: TLS support available.
+1781151630: TLS-PSK support available.
+1781151630: Websockets support available.
+1781151630: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781151630: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781151630: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781151630: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781151630: Opening ipv4 listen socket on port 1883.
+1781151630: Opening ipv6 listen socket on port 1883.
+1781151630: mosquitto version 2.1.2 running
+1781151632: New connection from 172.18.0.4:43072 on port 1883.
+1781151632: New client connected from 172.18.0.4:43072 as Telegraf-Consumer-ShuXY (p4, c1, k60, u'coloide').
+1781151977: Client Telegraf-Consumer-ShuXY [172.18.0.4:43072] disconnected.
+1781151977: mosquitto version 2.1.2 terminating
+1781151977: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781151994: mosquitto version 2.1.2 starting
+1781151994: Config loaded from /mosquitto/config/mosquitto.conf.
+1781151994: Bridge support available.
+1781151994: Persistence support available.
+1781151994: TLS support available.
+1781151994: TLS-PSK support available.
+1781151994: Websockets support available.
+1781151994: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781151994: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781151994: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781151994: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781151994: Opening ipv4 listen socket on port 1883.
+1781151994: Opening ipv6 listen socket on port 1883.
+1781151994: mosquitto version 2.1.2 running
+1781151995: New connection from 172.18.0.5:56634 on port 1883.
+1781151995: New client connected from 172.18.0.5:56634 as Telegraf-Consumer-5eANH (p4, c1, k60, u'coloide').
+1781152012: Client Telegraf-Consumer-5eANH [172.18.0.5:56634] disconnected.
+1781152012: mosquitto version 2.1.2 terminating
+1781152012: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781152064: mosquitto version 2.1.2 starting
+1781152064: Config loaded from /mosquitto/config/mosquitto.conf.
+1781152064: Bridge support available.
+1781152064: Persistence support available.
+1781152064: TLS support available.
+1781152064: TLS-PSK support available.
+1781152064: Websockets support available.
+1781152064: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781152064: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781152064: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781152064: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781152064: Opening ipv4 listen socket on port 1883.
+1781152064: Opening ipv6 listen socket on port 1883.
+1781152064: mosquitto version 2.1.2 running
+1781152065: New connection from 172.18.0.5:48988 on port 1883.
+1781152065: New client connected from 172.18.0.5:48988 as Telegraf-Consumer-i4PkP (p4, c1, k60, u'coloide').
+1781152221: Client Telegraf-Consumer-i4PkP [172.18.0.5:48988] disconnected.
+1781152221: mosquitto version 2.1.2 terminating
+1781152221: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781152615: mosquitto version 2.1.2 starting
+1781152615: Config loaded from /mosquitto/config/mosquitto.conf.
+1781152615: Bridge support available.
+1781152615: Persistence support available.
+1781152615: TLS support available.
+1781152615: TLS-PSK support available.
+1781152615: Websockets support available.
+1781152615: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781152615: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781152615: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781152615: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781152615: Opening ipv4 listen socket on port 1883.
+1781152615: Opening ipv6 listen socket on port 1883.
+1781152615: mosquitto version 2.1.2 running
+1781152617: New connection from 172.18.0.5:47132 on port 1883.
+1781152617: New client connected from 172.18.0.5:47132 as Telegraf-Consumer-ipv8N (p4, c1, k60, u'coloide').
+1781152666: Client Telegraf-Consumer-ipv8N [172.18.0.5:47132] disconnected.
+1781152666: mosquitto version 2.1.2 terminating
+1781152666: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781152681: mosquitto version 2.1.2 starting
+1781152681: Config loaded from /mosquitto/config/mosquitto.conf.
+1781152681: Bridge support available.
+1781152681: Persistence support available.
+1781152681: TLS support available.
+1781152681: TLS-PSK support available.
+1781152681: Websockets support available.
+1781152681: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781152681: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781152681: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781152681: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781152681: Opening ipv4 listen socket on port 1883.
+1781152681: Opening ipv6 listen socket on port 1883.
+1781152681: mosquitto version 2.1.2 running
+1781152682: New connection from 172.18.0.5:60742 on port 1883.
+1781152682: New client connected from 172.18.0.5:60742 as Telegraf-Consumer-DXKD6 (p4, c1, k60, u'coloide').
+1781152923: Client Telegraf-Consumer-DXKD6 [172.18.0.5:60742] disconnected.
+1781152924: mosquitto version 2.1.2 terminating
+1781152924: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781152953: mosquitto version 2.1.2 starting
+1781152953: Config loaded from /mosquitto/config/mosquitto.conf.
+1781152953: Bridge support available.
+1781152953: Persistence support available.
+1781152953: TLS support available.
+1781152953: TLS-PSK support available.
+1781152953: Websockets support available.
+1781152953: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781152953: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781152953: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781152953: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781152953: Opening ipv4 listen socket on port 1883.
+1781152953: Opening ipv6 listen socket on port 1883.
+1781152953: mosquitto version 2.1.2 running
+1781152955: New connection from 172.18.0.5:36196 on port 1883.
+1781152955: New client connected from 172.18.0.5:36196 as Telegraf-Consumer-fXDAR (p4, c1, k60, u'coloide').
+1781153110: Client Telegraf-Consumer-fXDAR [172.18.0.5:36196] disconnected.
+1781153110: mosquitto version 2.1.2 terminating
+1781153110: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781153123: mosquitto version 2.1.2 starting
+1781153123: Config loaded from /mosquitto/config/mosquitto.conf.
+1781153123: Bridge support available.
+1781153123: Persistence support available.
+1781153123: TLS support available.
+1781153123: TLS-PSK support available.
+1781153123: Websockets support available.
+1781153123: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781153123: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781153123: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781153123: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781153123: Opening ipv4 listen socket on port 1883.
+1781153123: Opening ipv6 listen socket on port 1883.
+1781153123: mosquitto version 2.1.2 running
+1781153125: New connection from 172.18.0.5:57242 on port 1883.
+1781153125: New client connected from 172.18.0.5:57242 as Telegraf-Consumer-Rc2S4 (p4, c1, k60, u'coloide').
+1781153502: Client Telegraf-Consumer-Rc2S4 [172.18.0.5:57242] disconnected.
+1781153502: mosquitto version 2.1.2 terminating
+1781153502: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781153521: mosquitto version 2.1.2 starting
+1781153521: Config loaded from /mosquitto/config/mosquitto.conf.
+1781153521: Bridge support available.
+1781153521: Persistence support available.
+1781153521: TLS support available.
+1781153521: TLS-PSK support available.
+1781153521: Websockets support available.
+1781153521: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781153521: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781153521: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781153521: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781153521: Opening ipv4 listen socket on port 1883.
+1781153521: Opening ipv6 listen socket on port 1883.
+1781153521: mosquitto version 2.1.2 running
+1781153522: New connection from 172.18.0.5:39104 on port 1883.
+1781153522: New client connected from 172.18.0.5:39104 as Telegraf-Consumer-e6rtQ (p4, c1, k60, u'coloide').
+1781153715: Client Telegraf-Consumer-e6rtQ [172.18.0.5:39104] disconnected.
+1781153716: mosquitto version 2.1.2 terminating
+1781153716: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781153762: mosquitto version 2.1.2 starting
+1781153762: Config loaded from /mosquitto/config/mosquitto.conf.
+1781153762: Bridge support available.
+1781153762: Persistence support available.
+1781153762: TLS support available.
+1781153762: TLS-PSK support available.
+1781153762: Websockets support available.
+1781153762: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781153762: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781153762: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781153762: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781153762: Opening ipv4 listen socket on port 1883.
+1781153762: Opening ipv6 listen socket on port 1883.
+1781153762: mosquitto version 2.1.2 running
+1781153764: New connection from 172.18.0.5:44882 on port 1883.
+1781153764: New client connected from 172.18.0.5:44882 as Telegraf-Consumer-Krl6u (p4, c1, k60, u'coloide').
+1781153869: Client Telegraf-Consumer-Krl6u [172.18.0.5:44882] disconnected.
+1781153869: mosquitto version 2.1.2 terminating
+1781153869: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781153897: mosquitto version 2.1.2 starting
+1781153897: Config loaded from /mosquitto/config/mosquitto.conf.
+1781153897: Bridge support available.
+1781153897: Persistence support available.
+1781153897: TLS support available.
+1781153897: TLS-PSK support available.
+1781153897: Websockets support available.
+1781153897: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781153897: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781153897: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781153897: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781153897: Opening ipv4 listen socket on port 1883.
+1781153897: Opening ipv6 listen socket on port 1883.
+1781153897: mosquitto version 2.1.2 running
+1781153898: New connection from 172.18.0.4:39764 on port 1883.
+1781153898: New client connected from 172.18.0.4:39764 as Telegraf-Consumer-dAeYp (p4, c1, k60, u'coloide').
+1781153910: Client Telegraf-Consumer-dAeYp [172.18.0.4:39764] disconnected.
+1781153910: mosquitto version 2.1.2 terminating
+1781153910: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781194942: mosquitto version 2.1.2 starting
+1781194942: Config loaded from /mosquitto/config/mosquitto.conf.
+1781194942: Bridge support available.
+1781194942: Persistence support available.
+1781194942: TLS support available.
+1781194942: TLS-PSK support available.
+1781194942: Websockets support available.
+1781194942: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781194942: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781194942: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781194942: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781194942: Opening ipv4 listen socket on port 1883.
+1781194942: Opening ipv6 listen socket on port 1883.
+1781194942: mosquitto version 2.1.2 running
+1781194944: New connection from 172.18.0.4:57518 on port 1883.
+1781194944: New client connected from 172.18.0.4:57518 as Telegraf-Consumer-5626D (p4, c1, k60, u'coloide').
+1781194964: Client Telegraf-Consumer-5626D [172.18.0.4:57518] disconnected.
+1781194964: mosquitto version 2.1.2 terminating
+1781194964: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781201556: mosquitto version 2.1.2 starting
+1781201556: Config loaded from /mosquitto/config/mosquitto.conf.
+1781201556: Bridge support available.
+1781201556: Persistence support available.
+1781201556: TLS support available.
+1781201556: TLS-PSK support available.
+1781201556: Websockets support available.
+1781201556: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781201556: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781201556: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781201556: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781201556: Opening ipv4 listen socket on port 1883.
+1781201556: Opening ipv6 listen socket on port 1883.
+1781201556: mosquitto version 2.1.2 running
+1781201557: New connection from 172.18.0.1:40464 on port 1883.
+1781201557: Client auto-A576A0AF-60C9-9D54-68CC-6903B3A2FBA3 [172.18.0.1:40464] disconnected: not authorised.
+1781201559: New connection from 172.18.0.4:50602 on port 1883.
+1781201559: New client connected from 172.18.0.4:50602 as Telegraf-Consumer-1Bm2T (p4, c1, k60, u'coloide').
+1781201569: Client Telegraf-Consumer-1Bm2T [172.18.0.4:50602] disconnected.
+1781201570: mosquitto version 2.1.2 terminating
+1781201570: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781201579: mosquitto version 2.1.2 starting
+1781201579: Config loaded from /mosquitto/config/mosquitto.conf.
+1781201579: Bridge support available.
+1781201579: Persistence support available.
+1781201579: TLS support available.
+1781201579: TLS-PSK support available.
+1781201579: Websockets support available.
+1781201579: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781201579: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781201579: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781201579: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781201579: Opening ipv4 listen socket on port 1883.
+1781201579: Opening ipv6 listen socket on port 1883.
+1781201579: mosquitto version 2.1.2 running
+1781201581: New connection from 172.18.0.4:53680 on port 1883.
+1781201581: New client connected from 172.18.0.4:53680 as Telegraf-Consumer-xu60L (p4, c1, k60, u'coloide').
+1781201735: Client Telegraf-Consumer-xu60L [172.18.0.4:53680] disconnected.
+1781201735: mosquitto version 2.1.2 terminating
+1781201735: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781201869: mosquitto version 2.1.2 starting
+1781201869: Config loaded from /mosquitto/config/mosquitto.conf.
+1781201869: Bridge support available.
+1781201869: Persistence support available.
+1781201869: TLS support available.
+1781201869: TLS-PSK support available.
+1781201869: Websockets support available.
+1781201869: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781201869: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781201869: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781201869: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781201869: Opening ipv4 listen socket on port 1883.
+1781201869: Opening ipv6 listen socket on port 1883.
+1781201869: mosquitto version 2.1.2 running
+1781201872: New connection from 172.18.0.4:46744 on port 1883.
+1781201872: New client connected from 172.18.0.4:46744 as Telegraf-Consumer-sQuC6 (p4, c1, k60, u'coloide').
+1781202231: Client Telegraf-Consumer-sQuC6 [172.18.0.4:46744] disconnected.
+1781202231: mosquitto version 2.1.2 terminating
+1781202231: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781202309: mosquitto version 2.1.2 starting
+1781202309: Config loaded from /mosquitto/config/mosquitto.conf.
+1781202309: Bridge support available.
+1781202309: Persistence support available.
+1781202309: TLS support available.
+1781202309: TLS-PSK support available.
+1781202309: Websockets support available.
+1781202309: Warning: File /mosquitto/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/passwd`.
+
+1781202309: Warning: File /mosquitto/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/passwd`.
+
+1781202309: Warning: File /mosquitto/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+1781202309: Plugin builtin-security has registered to receive 'basic-auth' events.
+1781202309: Opening ipv4 listen socket on port 1883.
+1781202309: Opening ipv6 listen socket on port 1883.
+1781202309: mosquitto version 2.1.2 running
+1781202311: New connection from 172.18.0.4:37712 on port 1883.
+1781202311: New client connected from 172.18.0.4:37712 as Telegraf-Consumer-9p1Ya (p4, c1, k60, u'coloide').
+1781202417: Client Telegraf-Consumer-9p1Ya [172.18.0.4:37712] disconnected.
+1781202417: mosquitto version 2.1.2 terminating
+1781202417: Saving in-memory database to /mosquitto/data//mosquitto.db.
