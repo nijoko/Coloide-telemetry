@@ -42,19 +42,19 @@ services:
       - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
     restart: unless-stopped
 
-  openvpn-client:
-    image: alpine:latest
-    container_name: cloudconnexa_vpn
-    network_mode: host
-    privileged: true          # <--- añade esta línea
-    cap_add:
-      - NET_ADMIN
-    restart: unless-stopped
-    volumes:
-      - ./key.ovpn:/etc/openvpn/key.ovpn:ro
-    command: >
-      sh -c "apk add --no-cache openvpn &&
-             openvpn --config /etc/openvpn/key.ovpn"
+  # openvpn-client:
+  #   image: alpine:latest
+  #   container_name: cloudconnexa_vpn
+  #   network_mode: host
+  #   privileged: true          # <--- añade esta línea
+  #   cap_add:
+  #     - NET_ADMIN
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ./key.ovpn:/etc/openvpn/key.ovpn:ro
+  #   command: >
+  #     sh -c "apk add --no-cache openvpn &&
+  #            openvpn --config /etc/openvpn/key.ovpn"
 
   grafana:
     image: grafana/grafana-oss:latest
