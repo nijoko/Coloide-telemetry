@@ -43,16 +43,12 @@ services:
     restart: unless-stopped
 
   openvpn-client:
-    image: alpine:latest
+    image: dperson/openvpn-client:latest
     container_name: cloudconnexa_vpn
-    network_mode: host  # <--- Línea clave añadida aquí
-    cap_add:
-      - NET_ADMIN
-    devices:
-      - /dev/net/tun:/dev/net/tun
-    restart: unless-stopped
+    privileged: true                    # <<< Clave: da acceso completo
+    network_mode: "host"                # Usa la red del WSL2 directamente
+    environment:
+      - OPENVPN_OPTS="--config /vpn/config.ovpn"
     volumes:
-      - ./key.ovpn:/etc/openvpn/key.ovpn:ro
-    command: >
-      sh -c "apk add --no-cache openvpn &&
-             openvpn --config /etc/openvpn/key.ovpn"
+      - ./key.ovpn:/vpn/config.ovpn:ro
+    restart: unless-stopped
