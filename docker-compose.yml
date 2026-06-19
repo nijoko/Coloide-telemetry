@@ -63,6 +63,7 @@ services:
       - "3000:3000" #puerto local
     volumes:
       - grafana-storage:/var/lib/grafana #para no borrar dashboards guardados
+      - ./grafana-assets:/usr/share/grafana/public/img/custom #para cargar colores custom
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=admin
     depends_on:
