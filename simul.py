@@ -4,12 +4,7 @@ Simulador de datos para el proyecto Coloide - PolyNatural.
 Genera variables de proceso para múltiples equipos (PolySani o Poly Fungi),
 con rangos realistas y evolución gradual (random walk).
 Los equipos se almacenan en una lista plana, cada uno con sus metadatos.
-Solo imprime en consola. (Próximamente: publicación MQTT)
-
-Escenario:
-- Empresa 1: FruticolaSA, 1 planta (SanJoaquin) con 2 líneas (Linea1, Linea2)
-- Empresa 2: AgroExport, 2 plantas (Rancagua con 2 líneas; Colina con 1 línea)
-Total 9 equipos (polysani y polyfungi)
+Publica por MQTT los datos (incluye system_time para paneles).
 """
 
 import json
@@ -17,6 +12,7 @@ import os
 import random
 import time
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo                     # <--- AÑADIDO
 from typing import Dict, Any, List, Optional
 
 try:
@@ -27,7 +23,7 @@ except ImportError as exc:
     ) from exc
 
 # ---------------------------- Configuración ----------------------------
-INTERVALO_SEGUNDOS = 5          # Frecuencia de generación de datos
+INTERVALO_SEGUNDOS = 5
 
 MQTT_HOST = os.getenv("MQTT_HOST", "localhost")
 MQTT_PORT = int(os.getenv("MQTT_PORT", "1883"))
@@ -46,7 +42,8 @@ RANGOS = {
     "fruit_quantity": (0, 50000, 200),
     "line_temperature": (15.0, 35.0, 0.2),
     "fungicide_concentration": (0.01, 0.15, 0.005),
-    "tank_water_volume": (100, 1000, 10)
+    "tank_water_volume": (100, 1000, 10),
+    "ppm": (75.0, 100.0, 0.5)
 }
 
 # ---------------------------- Clase Equipo (plana) ----------------------------
@@ -55,36 +52,34 @@ class Equipo:
     def __init__(self, equipo_id: str, tipo: str, empresa: str, planta: str, linea: str,
                  config_inicial: Optional[Dict] = None):
         self.id = equipo_id
-        self.tipo = tipo   # "polysani" o "polyfungi"
+        self.tipo = tipo
         self.empresa = empresa
         self.planta = planta
         self.linea = linea
         if config_inicial is None:
             config_inicial = {}
         
-        # Valores iniciales dentro de rangos o desde config
+        # Valores iniciales
         self.ph = config_inicial.get("ph", random.uniform(*RANGOS["ph"][:2]))
         self.orp = config_inicial.get("orp", random.randint(*RANGOS["orp"][:2]))
         self.temperature = config_inicial.get("temperature", random.uniform(*RANGOS["temperature"][:2]))
+        self.ppm = config_inicial.get("ppm", random.uniform(*RANGOS["ppm"][:2]))
         self.acid_tank_low = False
         self.chlorine_tank_low = False
         self.emergency_stop = False
         self.chlorine_agitation = random.choice([True, False])
         self.free_chlorine = config_inicial.get("free_chlorine", random.uniform(*RANGOS["free_chlorine"][:2]))
         
-        # Variables específicas de Poly Fungi
         self.fungicide_volume = config_inicial.get("fungicide_volume", random.uniform(*RANGOS["fungicide_volume"][:2]))
         self.fruit_quantity = config_inicial.get("fruit_quantity", random.randint(*RANGOS["fruit_quantity"][:2]))
         self.line_temperature = config_inicial.get("line_temperature", random.uniform(*RANGOS["line_temperature"][:2]))
         self.fungicide_concentration = config_inicial.get("fungicide_concentration", random.uniform(*RANGOS["fungicide_concentration"][:2]))
         self.tank_water_volume = config_inicial.get("tank_water_volume", random.uniform(*RANGOS["tank_water_volume"][:2]))
         
-        # Fecha de encendido fija
         self.runtime = datetime.now(timezone.utc).isoformat(timespec='seconds')
 
     def actualizar_estado(self):
-        """Aplica random walk a las variables continuas y eventos discretos."""
-        # Variables comunes
+        """Random walk de variables y eventos discretos."""
         self.ph += random.uniform(-RANGOS["ph"][2], RANGOS["ph"][2])
         self.ph = max(RANGOS["ph"][0], min(RANGOS["ph"][1], self.ph))
         
@@ -94,10 +89,12 @@ class Equipo:
         self.temperature += random.uniform(-RANGOS["temperature"][2], RANGOS["temperature"][2])
         self.temperature = max(RANGOS["temperature"][0], min(RANGOS["temperature"][1], self.temperature))
         
+        self.ppm += random.uniform(-RANGOS["ppm"][2], RANGOS["ppm"][2])
+        self.ppm = max(RANGOS["ppm"][0], min(RANGOS["ppm"][1], self.ppm))
+        
         self.free_chlorine += random.uniform(-RANGOS["free_chlorine"][2], RANGOS["free_chlorine"][2])
         self.free_chlorine = max(RANGOS["free_chlorine"][0], min(RANGOS["free_chlorine"][1], self.free_chlorine))
         
-        # Variables específicas de Poly Fungi
         if self.tipo == "polyfungi":
             self.fungicide_volume += random.uniform(-RANGOS["fungicide_volume"][2], RANGOS["fungicide_volume"][2])
             self.fungicide_volume = max(RANGOS["fungicide_volume"][0], min(RANGOS["fungicide_volume"][1], self.fungicide_volume))
@@ -114,20 +111,20 @@ class Equipo:
             self.tank_water_volume += random.uniform(-RANGOS["tank_water_volume"][2], RANGOS["tank_water_volume"][2])
             self.tank_water_volume = max(RANGOS["tank_water_volume"][0], min(RANGOS["tank_water_volume"][1], self.tank_water_volume))
         
-        # Eventos discretos (probabilidades)
-        if random.random() < 0.01:
-            self.acid_tank_low = not self.acid_tank_low
-        if random.random() < 0.005:
-            self.chlorine_tank_low = not self.chlorine_tank_low
-        if random.random() < 0.002:
-            self.emergency_stop = not self.emergency_stop
-        if random.random() < 0.05:
-            self.chlorine_agitation = not self.chlorine_agitation
+        if random.random() < 0.01: self.acid_tank_low = not self.acid_tank_low
+        if random.random() < 0.005: self.chlorine_tank_low = not self.chlorine_tank_low
+        if random.random() < 0.002: self.emergency_stop = not self.emergency_stop
+        if random.random() < 0.05: self.chlorine_agitation = not self.chlorine_agitation
 
     def obtener_payload(self) -> Dict[str, Any]:
-        """Devuelve el diccionario con todas las variables actuales."""
+        """Payload con todas las variables, incluido system_time como string."""
+        # ---- FECHA/HORA DEL CICLO EN FORMATO CHILENO ----
+        ahora_chile = datetime.now(ZoneInfo("America/Santiago"))
+        system_time_str = ahora_chile.strftime("%d-%m-%Y %H:%M")
+
         base = {
             "timestamp": datetime.now(timezone.utc).isoformat(timespec='microseconds'),
+            "system_time": system_time_str,          # <--- NUEVO CAMPO
             "empresa": self.empresa,
             "planta": self.planta,
             "linea": self.linea,
@@ -136,6 +133,7 @@ class Equipo:
             "ph": round(self.ph, 2),
             "orp": self.orp,
             "temperature": round(self.temperature, 1),
+            "ppm": round(self.ppm, 2),
             "acid_tank_low": self.acid_tank_low,
             "chlorine_tank_low": self.chlorine_tank_low,
             "emergency_stop": self.emergency_stop,
@@ -171,7 +169,6 @@ class SimuladorDatos:
         return client
 
     def generar_datos(self) -> List[Dict]:
-        """Actualiza todos los equipos y devuelve sus payloads."""
         registros = []
         for equipo in self.equipos:
             equipo.actualizar_estado()
@@ -179,17 +176,17 @@ class SimuladorDatos:
         return registros
 
     def imprimir_registros(self, registros: List[Dict]):
-        """Imprime en consola los registros de forma legible."""
+        ahora = datetime.now().strftime('%d-%m-%Y %H:%M')
         print(f"\n{'='*80}")
-        print(f"Ciclo {self.contador} - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        print(f"Ciclo {self.contador} - {ahora}")
         print(f"{'='*80}")
         for reg in registros:
-            # Resumen compacto por equipo
             print(f"[{reg['empresa']}/{reg['planta']}/{reg['linea']}/{reg['equipo_id']} ({reg['tipo']})] "
-                  f"pH={reg.get('ph', 'N/A')} | ORP={reg.get('orp', 'N/A')} | Temp={reg.get('temperature', 'N/A')}°C")
-            # Si es polyfungi, muestra también las variables específicas
+                  f"pH={reg.get('ph', 'N/A')} | ORP={reg.get('orp', 'N/A')} | "
+                  f"Temp={reg.get('temperature', 'N/A')}°C | ppm={reg.get('ppm', 'N/A')}")
             if reg['tipo'] == 'polyfungi':
-                print(f"    -> Fungicida: {reg.get('fungicide_volume',0)} L | Fruta: {reg.get('fruit_quantity',0)} ud | "
+                print(f"    -> Fungicida: {reg.get('fungicide_volume',0)} L | "
+                      f"Fruta: {reg.get('fruit_quantity',0)} ud | "
                       f"Temp línea: {reg.get('line_temperature',0)}°C")
         print(f"Total de equipos: {len(registros)}")
 
@@ -203,8 +200,7 @@ class SimuladorDatos:
             self.mqtt_client.publish(topic, payload=payload, qos=1, retain=False)
 
     def ejecutar(self):
-        """Bucle infinito generando datos cada intervalo."""
-        print(f"Simulador iniciado. Generando datos cada {self.intervalo} segundos. (Presiona Ctrl+C para detener)")
+        print(f"Simulador iniciado. Datos cada {self.intervalo} s. (Ctrl+C para detener)")
         try:
             while True:
                 inicio = time.time()
@@ -213,38 +209,25 @@ class SimuladorDatos:
                 self.publicar_registros(registros)
                 self.contador += 1
                 elapsed = time.time() - inicio
-                sleep_time = max(0, self.intervalo - elapsed)
-                time.sleep(sleep_time)
+                time.sleep(max(0, self.intervalo - elapsed))
         except KeyboardInterrupt:
-            print("\nSimulador detenido por el usuario.")
+            print("\nSimulador detenido.")
 
 
-# ---------------------------- Construcción de los equipos (lista plana) ----------------------------
+# ---------------------------- Construcción de equipos ----------------------------
 def construir_equipos() -> List[Equipo]:
-    """Crea y retorna una lista plana de equipos según el panorama:
-    - 2 empresas: FruticolaSA (1 planta, 2 líneas) y AgroExport (2 plantas, varias líneas).
-    - Equipos de tipo polysani y polyfungi distribuidos.
-    """
     equipos = []
-
-    # ========== Empresa: FruticolaSA ==========
-    # Planta SanJoaquin - Línea1
-    equipos.append(Equipo("MAQ001", "polysani",   "FruticolaSA", "SanJoaquin", "Linea1"))
-    equipos.append(Equipo("MAQ002", "polyfungi",  "FruticolaSA", "SanJoaquin", "Linea1"))
-    # Planta SanJoaquin - Línea2
-    equipos.append(Equipo("MAQ003", "polysani",   "FruticolaSA", "SanJoaquin", "Linea2"))
-    equipos.append(Equipo("MAQ004", "polyfungi",  "FruticolaSA", "SanJoaquin", "Linea2"))
-
-    # ========== Empresa: AgroExport ==========
-    # Planta Rancagua - Packing01
-    equipos.append(Equipo("MAQ101", "polysani",   "AgroExport", "Rancagua", "Packing01"))
-    equipos.append(Equipo("MAQ102", "polyfungi",  "AgroExport", "Rancagua", "Packing01"))
-    # Planta Rancagua - Packing02 (solo PolyFungi)
-    equipos.append(Equipo("MAQ103", "polyfungi",  "AgroExport", "Rancagua", "Packing02"))
-    # Planta Colina - ProcesoPrincipal
-    equipos.append(Equipo("MAQ201", "polysani",   "AgroExport", "Colina",   "ProcesoPrincipal"))
-    equipos.append(Equipo("MAQ202", "polyfungi",  "AgroExport", "Colina",   "ProcesoPrincipal"))
-
+    # FruticolaSA
+    equipos.append(Equipo("MAQ001", "polysani",  "FruticolaSA", "SanJoaquin", "Linea1"))
+    equipos.append(Equipo("MAQ002", "polyfungi", "FruticolaSA", "SanJoaquin", "Linea1"))
+    equipos.append(Equipo("MAQ003", "polysani",  "FruticolaSA", "SanJoaquin", "Linea2"))
+    equipos.append(Equipo("MAQ004", "polyfungi", "FruticolaSA", "SanJoaquin", "Linea2"))
+    # AgroExport
+    equipos.append(Equipo("MAQ101", "polysani",  "AgroExport", "Rancagua", "Packing01"))
+    equipos.append(Equipo("MAQ102", "polyfungi", "AgroExport", "Rancagua", "Packing01"))
+    equipos.append(Equipo("MAQ103", "polyfungi", "AgroExport", "Rancagua", "Packing02"))
+    equipos.append(Equipo("MAQ201", "polysani",  "AgroExport", "Colina",   "ProcesoPrincipal"))
+    equipos.append(Equipo("MAQ202", "polyfungi", "AgroExport", "Colina",   "ProcesoPrincipal"))
     return equipos
 
 
