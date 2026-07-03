@@ -1,0 +1,33 @@
+# --- Secretos y variables de entorno ---
+.env
+*.env
+
+# --- Datos generados por contenedores (no versionar) ---
+influxdb2_data/
+mosquitto/data/
+mosquitto/log/
+
+# --- Credenciales de Mosquitto y archivos VPN ---
+mosquitto/passwd
+openvpn/
+*.ovpn
+auth.txt
+
+# --- Logs ---
+*.log
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# --- Sistema y editores ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

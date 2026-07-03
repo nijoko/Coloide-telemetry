@@ -12598,3 +12598,352 @@ To fix this, use `chmod 0700 /mosquitto/passwd`.
 1780620966: Client coloide_simulator [172.18.0.1:36036] disconnected: connection closed by client.
 1780622448: mosquitto version 2.1.2 terminating
 1780622448: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781888957: mosquitto version 2.1.2 starting
+1781888957: Config loaded from /mosquitto/config/mosquitto.conf.
+1781888957: Bridge support available.
+1781888957: Persistence support available.
+1781888957: TLS support available.
+1781888957: TLS-PSK support available.
+1781888957: Websockets support available.
+1781888957: Opening ipv4 listen socket on port 1883.
+1781888957: Opening ipv6 listen socket on port 1883.
+1781888957: mosquitto version 2.1.2 running
+1781888957: New connection from 172.18.0.1:58210 on port 1883.
+1781888957: Client 172.18.0.1 [172.18.0.1:58210] disconnected: connection closed by client.
+1781888958: New connection from 172.18.0.4:33972 on port 1883.
+1781888958: New client connected from 172.18.0.4:33972 as Telegraf-Consumer-ZboGH (p4, c1, k60, u'coloide').
+1781888968: Client Telegraf-Consumer-ZboGH [172.18.0.4:33972] disconnected.
+1781888968: mosquitto version 2.1.2 terminating
+1781888968: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781889016: mosquitto version 2.1.2 starting
+1781889016: Config loaded from /mosquitto/config/mosquitto.conf.
+1781889016: Bridge support available.
+1781889016: Persistence support available.
+1781889016: TLS support available.
+1781889016: TLS-PSK support available.
+1781889016: Websockets support available.
+1781889016: Opening ipv4 listen socket on port 1883.
+1781889016: Opening ipv6 listen socket on port 1883.
+1781889016: mosquitto version 2.1.2 running
+1781889016: New connection from 172.18.0.1:38404 on port 1883.
+1781889016: Client 172.18.0.1 [172.18.0.1:38404] disconnected: connection closed by client.
+1781889018: New connection from 172.18.0.4:44968 on port 1883.
+1781889018: New client connected from 172.18.0.4:44968 as Telegraf-Consumer-9J0h3 (p4, c1, k60, u'coloide').
+1781889027: Client Telegraf-Consumer-9J0h3 [172.18.0.4:44968] disconnected.
+1781889028: mosquitto version 2.1.2 terminating
+1781889028: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781889047: mosquitto version 2.1.2 starting
+1781889047: Config loaded from /mosquitto/config/mosquitto.conf.
+1781889047: Bridge support available.
+1781889047: Persistence support available.
+1781889047: TLS support available.
+1781889047: TLS-PSK support available.
+1781889047: Websockets support available.
+1781889047: Opening ipv4 listen socket on port 1883.
+1781889047: Opening ipv6 listen socket on port 1883.
+1781889047: mosquitto version 2.1.2 running
+1781889047: New connection from 172.18.0.1:39848 on port 1883.
+1781889047: Client 172.18.0.1 [172.18.0.1:39848] disconnected: connection closed by client.
+1781889048: New connection from 172.18.0.4:33192 on port 1883.
+1781889048: New client connected from 172.18.0.4:33192 as Telegraf-Consumer-dtG3z (p4, c1, k60, u'coloide').
+1781889272: Client Telegraf-Consumer-dtG3z [172.18.0.4:33192] disconnected.
+1781889272: mosquitto version 2.1.2 terminating
+1781889272: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781889282: mosquitto version 2.1.2 starting
+1781889282: Config loaded from /mosquitto/config/mosquitto.conf.
+1781889282: Bridge support available.
+1781889282: Persistence support available.
+1781889282: TLS support available.
+1781889282: TLS-PSK support available.
+1781889282: Websockets support available.
+1781889282: Opening ipv4 listen socket on port 1883.
+1781889282: Opening ipv6 listen socket on port 1883.
+1781889282: mosquitto version 2.1.2 running
+1781889282: New connection from 172.18.0.1:38992 on port 1883.
+1781889282: Client 172.18.0.1 [172.18.0.1:38992] disconnected: connection closed by client.
+1781889283: New connection from 172.18.0.4:44006 on port 1883.
+1781889283: New client connected from 172.18.0.4:44006 as Telegraf-Consumer-0EEsL (p4, c1, k60, u'coloide').
+1781889302: Client Telegraf-Consumer-0EEsL [172.18.0.4:44006] disconnected.
+1781889302: mosquitto version 2.1.2 terminating
+1781889302: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781889397: mosquitto version 2.1.2 starting
+1781889397: Config loaded from /mosquitto/config/mosquitto.conf.
+1781889397: Bridge support available.
+1781889397: Persistence support available.
+1781889397: TLS support available.
+1781889397: TLS-PSK support available.
+1781889397: Websockets support available.
+1781889397: Opening ipv4 listen socket on port 1883.
+1781889397: Opening ipv6 listen socket on port 1883.
+1781889397: mosquitto version 2.1.2 running
+1781889397: New connection from 172.18.0.1:38606 on port 1883.
+1781889397: Client 172.18.0.1 [172.18.0.1:38606] disconnected: connection closed by client.
+1781889398: New connection from 172.18.0.4:56296 on port 1883.
+1781889398: New client connected from 172.18.0.4:56296 as Telegraf-Consumer-4dkYv (p4, c1, k60, u'coloide').
+1781889404: Client Telegraf-Consumer-4dkYv [172.18.0.4:56296] disconnected.
+1781889404: mosquitto version 2.1.2 terminating
+1781889404: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781889421: mosquitto version 2.1.2 starting
+1781889421: Config loaded from /mosquitto/config/mosquitto.conf.
+1781889421: Bridge support available.
+1781889421: Persistence support available.
+1781889421: TLS support available.
+1781889421: TLS-PSK support available.
+1781889421: Websockets support available.
+1781889421: Opening ipv4 listen socket on port 1883.
+1781889421: Opening ipv6 listen socket on port 1883.
+1781889421: mosquitto version 2.1.2 running
+1781889422: New connection from 172.18.0.1:35428 on port 1883.
+1781889422: Client 172.18.0.1 [172.18.0.1:35428] disconnected: connection closed by client.
+1781889422: New connection from 172.18.0.4:53690 on port 1883.
+1781889422: New client connected from 172.18.0.4:53690 as Telegraf-Consumer-Ccv2V (p4, c1, k60, u'coloide').
+1781889428: Client Telegraf-Consumer-Ccv2V [172.18.0.4:53690] disconnected.
+1781889429: mosquitto version 2.1.2 terminating
+1781889429: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781889452: mosquitto version 2.1.2 starting
+1781889452: Config loaded from /mosquitto/config/mosquitto.conf.
+1781889452: Bridge support available.
+1781889452: Persistence support available.
+1781889452: TLS support available.
+1781889452: TLS-PSK support available.
+1781889452: Websockets support available.
+1781889452: Opening ipv4 listen socket on port 1883.
+1781889452: Opening ipv6 listen socket on port 1883.
+1781889452: mosquitto version 2.1.2 running
+1781889452: New connection from 172.18.0.1:56200 on port 1883.
+1781889452: Client 172.18.0.1 [172.18.0.1:56200] disconnected: connection closed by client.
+1781889452: New connection from 172.18.0.4:49186 on port 1883.
+1781889452: New client connected from 172.18.0.4:49186 as Telegraf-Consumer-2dm2J (p4, c1, k60, u'coloide').
+1781889468: New connection from 172.18.0.1:42252 on port 1883.
+1781889468: New client connected from 172.18.0.1:42252 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781889700: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:42252] disconnected: connection closed by client.
+1781889718: New connection from 172.18.0.1:59666 on port 1883.
+1781889718: New client connected from 172.18.0.1:59666 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781889799: New connection from ::1:57468 on port 1883.
+1781889799: New client connected from ::1:57468 as auto-163D2540-03A5-A024-6DAF-8525E4C7E6F4 (p4, c1, k60).
+1781890217: New connection from 172.18.0.4:51536 on port 1883.
+1781890217: New client connected from 172.18.0.4:51536 as Telegraf-Consumer-M2sFN (p4, c1, k60, u'coloide').
+1781890217: Client Telegraf-Consumer-M2sFN [172.18.0.4:51536] disconnected.
+1781890302: Client Telegraf-Consumer-2dm2J [172.18.0.4:49186] disconnected.
+1781890302: New connection from 172.18.0.4:35694 on port 1883.
+1781890302: New client connected from 172.18.0.4:35694 as Telegraf-Consumer-nl02T (p4, c1, k60, u'coloide').
+1781890451: New connection from 172.18.0.4:34134 on port 1883.
+1781890451: New client connected from 172.18.0.4:34134 as Telegraf-Consumer-Jq2hQ (p4, c1, k60, u'coloide').
+1781890451: Client Telegraf-Consumer-Jq2hQ [172.18.0.4:34134] disconnected.
+1781890618: Client Telegraf-Consumer-nl02T [172.18.0.4:35694] disconnected.
+1781890627: New connection from 172.18.0.4:34336 on port 1883.
+1781890627: New client connected from 172.18.0.4:34336 as Telegraf-Consumer-3rfYs (p4, c1, k60, u'coloide').
+1781890678: New connection from ::1:44624 on port 1883.
+1781890678: New client connected from ::1:44624 as auto-490AF2E7-3FB9-6E86-43D8-824A682BC80D (p4, c1, k60).
+1781890678: Client auto-490AF2E7-3FB9-6E86-43D8-824A682BC80D [::1:44624] disconnected.
+1781890770: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:59666] disconnected: connection closed by client.
+1781890788: New connection from 172.18.0.1:36178 on port 1883.
+1781890788: New client connected from 172.18.0.1:36178 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781891108: Client Telegraf-Consumer-3rfYs [172.18.0.4:34336] disconnected.
+1781891162: New connection from 172.18.0.4:48896 on port 1883.
+1781891162: New client connected from 172.18.0.4:48896 as Telegraf-Consumer-wYDAi (p4, c1, k60, u'coloide').
+1781891166: Client Telegraf-Consumer-wYDAi [172.18.0.4:48896] disconnected.
+1781891166: mosquitto version 2.1.2 terminating
+1781891166: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781891175: mosquitto version 2.1.2 starting
+1781891175: Config loaded from /mosquitto/config/mosquitto.conf.
+1781891175: Bridge support available.
+1781891175: Persistence support available.
+1781891175: TLS support available.
+1781891175: TLS-PSK support available.
+1781891175: Websockets support available.
+1781891175: Opening ipv4 listen socket on port 1883.
+1781891175: Opening ipv6 listen socket on port 1883.
+1781891175: mosquitto version 2.1.2 running
+1781891175: New connection from 172.18.0.1:50286 on port 1883.
+1781891175: Client 172.18.0.1 [172.18.0.1:50286] disconnected: connection closed by client.
+1781891176: New connection from 172.18.0.4:49868 on port 1883.
+1781891176: New client connected from 172.18.0.4:49868 as Telegraf-Consumer-1ZY2Q (p4, c1, k60, u'coloide').
+1781891198: New connection from 172.18.0.1:48030 on port 1883.
+1781891198: New client connected from 172.18.0.1:48030 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781891216: New connection from ::1:58242 on port 1883.
+1781891216: New client connected from ::1:58242 as auto-6F5D6B77-5C31-49C7-E47C-8330E27AEF20 (p4, c1, k60).
+1781891340: Client Telegraf-Consumer-1ZY2Q [172.18.0.4:49868] disconnected.
+1781891340: mosquitto version 2.1.2 terminating
+1781891340: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781891353: mosquitto version 2.1.2 starting
+1781891353: Config loaded from /mosquitto/config/mosquitto.conf.
+1781891353: Bridge support available.
+1781891353: Persistence support available.
+1781891353: TLS support available.
+1781891353: TLS-PSK support available.
+1781891353: Websockets support available.
+1781891353: Opening ipv4 listen socket on port 1883.
+1781891353: Opening ipv6 listen socket on port 1883.
+1781891353: mosquitto version 2.1.2 running
+1781891353: New connection from 172.18.0.1:37226 on port 1883.
+1781891353: New client connected from 172.18.0.1:37226 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781891353: New connection from 172.18.0.1:37236 on port 1883.
+1781891353: Client 172.18.0.1 [172.18.0.1:37236] disconnected: connection closed by client.
+1781891354: New connection from 172.18.0.4:40550 on port 1883.
+1781891354: New client connected from 172.18.0.4:40550 as Telegraf-Consumer-MRKK9 (p4, c1, k60, u'coloide').
+1781891359: New connection from ::1:36088 on port 1883.
+1781891359: New client connected from ::1:36088 as auto-58505A1D-C2B7-D8E7-7509-743DCFF18053 (p4, c1, k60).
+1781891792: Client Telegraf-Consumer-MRKK9 [172.18.0.4:40550] disconnected.
+1781891792: mosquitto version 2.1.2 terminating
+1781891792: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781891798: mosquitto version 2.1.2 starting
+1781891798: Config loaded from /mosquitto/config/mosquitto.conf.
+1781891798: Bridge support available.
+1781891798: Persistence support available.
+1781891798: TLS support available.
+1781891798: TLS-PSK support available.
+1781891798: Websockets support available.
+1781891798: Opening ipv4 listen socket on port 1883.
+1781891798: Opening ipv6 listen socket on port 1883.
+1781891798: mosquitto version 2.1.2 running
+1781891798: New connection from 172.18.0.1:52550 on port 1883.
+1781891798: Client 172.18.0.1 [172.18.0.1:52550] disconnected: connection closed by client.
+1781891799: New connection from 172.18.0.4:55934 on port 1883.
+1781891799: New client connected from 172.18.0.4:55934 as Telegraf-Consumer-OAbNS (p4, c1, k60, u'coloide').
+1781891804: New connection from 172.18.0.1:52560 on port 1883.
+1781891804: New client connected from 172.18.0.1:52560 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781891813: New connection from ::1:51634 on port 1883.
+1781891813: New client connected from ::1:51634 as auto-7F727981-1EA8-4B1A-5F41-7C4F826C3736 (p4, c1, k60).
+1781891892: Client Telegraf-Consumer-OAbNS [172.18.0.4:55934] disconnected.
+1781891893: mosquitto version 2.1.2 terminating
+1781891893: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781891896: mosquitto version 2.1.2 starting
+1781891896: Config loaded from /mosquitto/config/mosquitto.conf.
+1781891896: Bridge support available.
+1781891896: Persistence support available.
+1781891896: TLS support available.
+1781891896: TLS-PSK support available.
+1781891896: Websockets support available.
+1781891896: Opening ipv4 listen socket on port 1883.
+1781891896: Opening ipv6 listen socket on port 1883.
+1781891896: mosquitto version 2.1.2 running
+1781891897: New connection from 172.18.0.1:38986 on port 1883.
+1781891897: Client 172.18.0.1 [172.18.0.1:38986] disconnected: connection closed by client.
+1781891904: New connection from 172.18.0.1:38996 on port 1883.
+1781891904: New client connected from 172.18.0.1:38996 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781891995: mosquitto version 2.1.2 terminating
+1781891995: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781891999: mosquitto version 2.1.2 starting
+1781891999: Config loaded from /mosquitto/config/mosquitto.conf.
+1781891999: Bridge support available.
+1781891999: Persistence support available.
+1781891999: TLS support available.
+1781891999: TLS-PSK support available.
+1781891999: Websockets support available.
+1781891999: Opening ipv4 listen socket on port 1883.
+1781891999: Opening ipv6 listen socket on port 1883.
+1781891999: mosquitto version 2.1.2 running
+1781891999: New connection from 172.18.0.1:57436 on port 1883.
+1781891999: Client 172.18.0.1 [172.18.0.1:57436] disconnected: connection closed by client.
+1781892000: New connection from 172.18.0.4:58494 on port 1883.
+1781892000: New client connected from 172.18.0.4:58494 as Telegraf-Consumer-cO3K6 (p4, c1, k60, u'coloide').
+1781892007: New connection from 172.18.0.1:39092 on port 1883.
+1781892007: New client connected from 172.18.0.1:39092 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781892015: New connection from ::1:56222 on port 1883.
+1781892015: New client connected from ::1:56222 as auto-40382720-D616-85A7-B9EE-BF323E0D6A86 (p4, c1, k60).
+1781893469: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:39092] disconnected: connection closed by client.
+1781893486: New connection from 172.18.0.1:35860 on port 1883.
+1781893486: New client connected from 172.18.0.1:35860 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781893672: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:35860] disconnected: connection closed by client.
+1781893690: New connection from 172.18.0.1:43076 on port 1883.
+1781893690: New client connected from 172.18.0.1:43076 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781893767: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:43076] disconnected: connection closed by client.
+1781893785: New connection from 172.18.0.1:54278 on port 1883.
+1781893785: New client connected from 172.18.0.1:54278 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781893800: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781893883: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:54278] disconnected: connection closed by client.
+1781893902: New connection from 172.18.0.1:59776 on port 1883.
+1781893902: New client connected from 172.18.0.1:59776 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781894616: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:59776] disconnected: connection closed by client.
+1781894633: New connection from 172.18.0.1:43510 on port 1883.
+1781894633: New client connected from 172.18.0.1:43510 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781895084: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:43510] disconnected: connection closed by client.
+1781895102: New connection from 172.18.0.1:56696 on port 1883.
+1781895102: New client connected from 172.18.0.1:56696 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781895341: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:56696] disconnected: connection closed by client.
+1781895359: New connection from 172.18.0.1:39126 on port 1883.
+1781895359: New client connected from 172.18.0.1:39126 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781895600: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781896791: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:39126] disconnected: connection closed by client.
+1781896809: New connection from 172.18.0.1:52314 on port 1883.
+1781896809: New client connected from 172.18.0.1:52314 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781897401: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781898105: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:52314] disconnected: connection closed by client.
+1781898124: New connection from 172.18.0.1:42680 on port 1883.
+1781898124: New client connected from 172.18.0.1:42680 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781898902: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:42680] disconnected: connection closed by client.
+1781898920: New connection from 172.18.0.1:46978 on port 1883.
+1781898920: New client connected from 172.18.0.1:46978 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781899202: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781899240: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:46978] disconnected: connection closed by client.
+1781899257: New connection from 172.18.0.1:50682 on port 1883.
+1781899257: New client connected from 172.18.0.1:50682 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781899547: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:50682] disconnected: connection closed by client.
+1781899565: New connection from 172.18.0.1:58566 on port 1883.
+1781899565: New client connected from 172.18.0.1:58566 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781899808: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:58566] disconnected: connection closed by client.
+1781899822: New connection from 172.18.0.1:49710 on port 1883.
+1781899822: New client connected from 172.18.0.1:49710 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781899925: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:49710] disconnected: connection closed by client.
+1781899943: New connection from 172.18.0.1:46260 on port 1883.
+1781899943: New client connected from 172.18.0.1:46260 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781900220: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:46260] disconnected: connection closed by client.
+1781900238: New connection from 172.18.0.1:44914 on port 1883.
+1781900238: New client connected from 172.18.0.1:44914 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781900478: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:44914] disconnected: connection closed by client.
+1781900499: New connection from 172.18.0.1:41274 on port 1883.
+1781900499: New client connected from 172.18.0.1:41274 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781900858: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:41274] disconnected: connection closed by client.
+1781900876: New connection from 172.18.0.1:41442 on port 1883.
+1781900876: New client connected from 172.18.0.1:41442 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781901003: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781901082: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:41442] disconnected: connection closed by client.
+1781901100: New connection from 172.18.0.1:57136 on port 1883.
+1781901100: New client connected from 172.18.0.1:57136 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781901343: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:57136] disconnected: connection closed by client.
+1781901361: New connection from 172.18.0.1:59268 on port 1883.
+1781901361: New client connected from 172.18.0.1:59268 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781902111: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:59268] disconnected: connection closed by client.
+1781902129: New connection from 172.18.0.1:35382 on port 1883.
+1781902129: New client connected from 172.18.0.1:35382 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781902480: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:35382] disconnected: connection closed by client.
+1781902498: New connection from 172.18.0.1:53854 on port 1883.
+1781902498: New client connected from 172.18.0.1:53854 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781902586: New connection from 172.18.0.1:33122 on port 1883.
+1781902586: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:53854] disconnected: session taken over.
+1781902586: New client connected from 172.18.0.1:33122 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781902677: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:33122] disconnected: connection closed by client.
+1781902695: New connection from 172.18.0.1:57900 on port 1883.
+1781902695: New client connected from 172.18.0.1:57900 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781902715: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:57900] disconnected: connection closed by client.
+1781902733: New connection from 172.18.0.1:41028 on port 1883.
+1781902733: New client connected from 172.18.0.1:41028 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781902787: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:41028] disconnected: connection closed by client.
+1781902804: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781902805: New connection from 172.18.0.1:37432 on port 1883.
+1781902805: New client connected from 172.18.0.1:37432 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781902929: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:37432] disconnected: connection closed by client.
+1781902947: New connection from 172.18.0.1:41792 on port 1883.
+1781902947: New client connected from 172.18.0.1:41792 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781903117: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:41792] disconnected: connection closed by client.
+1781903135: New connection from 172.18.0.1:48670 on port 1883.
+1781903135: New client connected from 172.18.0.1:48670 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781903847: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:48670] disconnected: connection closed by client.
+1781903865: New connection from 172.18.0.1:42892 on port 1883.
+1781903865: New client connected from 172.18.0.1:42892 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781904139: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:42892] disconnected: connection closed by client.
+1781904158: New connection from 172.18.0.1:51818 on port 1883.
+1781904158: New client connected from 172.18.0.1:51818 as KINCO_CHICO_ERNESTO_2 (p4, c1, k60, u'131170253240066').
+1781904604: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781906404: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781908205: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781910006: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781911807: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781913608: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1781914321: Client KINCO_CHICO_ERNESTO_2 [172.18.0.1:51818] disconnected: connection closed by client.
+1781914555: New connection from 172.18.0.1:53586 on port 1883.
+1781914555: Client 172.18.0.1 [172.18.0.1:53586] disconnected: connection closed by client.
+1781914564: Client Telegraf-Consumer-cO3K6 [172.18.0.4:58494] disconnected.
+1781914564: mosquitto version 2.1.2 terminating
+1781914564: Saving in-memory database to /mosquitto/data//mosquitto.db.
