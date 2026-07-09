@@ -32,3 +32,5 @@ Thumbs.db
 *.swo
 *~mosquitto/data/mosquitto.db
 mosquitto/log/mosquitto.log
+mosquitto/data/mosquitto.db
+mosquitto/log/mosquitto.log
