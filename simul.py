@@ -32,8 +32,8 @@ INTERVALO_SEGUNDOS = 5          # Frecuencia de generación de datos
 MQTT_HOST = os.getenv("MQTT_HOST", "localhost")
 MQTT_PORT = int(os.getenv("MQTT_PORT", "1883"))
 MQTT_KEEPALIVE = int(os.getenv("MQTT_KEEPALIVE", "60"))
-MQTT_USERNAME = os.getenv("MQTT_USERNAME", "coloide")
-MQTT_PASSWORD = os.getenv("MQTT_PASSWORD", "coloide123456")
+MQTT_USERNAME = os.getenv("MQTT_USER", os.getenv("MQTT_USERNAME", "coloide"))
+MQTT_PASSWORD = os.getenv("MQTT_PASSWORD", "")
 MQTT_TOPIC_PREFIX = os.getenv("MQTT_TOPIC_PREFIX", "coloid")
 
 # Rangos y límites de las variables (min, max, incremento típico)
