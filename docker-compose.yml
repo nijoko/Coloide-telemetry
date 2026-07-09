@@ -54,14 +54,11 @@ services:
     volumes:
       - grafana-storage:/var/lib/grafana
       - ./grafana-assets:/usr/share/grafana/public/img/custom:ro
+      - ./provisioning:/etc/grafana/provisioning
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD}
-      - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-simple-json-datasource
-      # Opcional: preconfigurar la fuente de datos de InfluxDB (algunas versiones lo soportan)
-      - GF_INFLUXDB_URL=http://influxdb:8086
-      - GF_INFLUXDB_ORG=${INFLUXDB_ORG}
-      - GF_INFLUXDB_BUCKET=${INFLUXDB_BUCKET}
-      - GF_INFLUXDB_TOKEN=${INFLUXDB_TOKEN}
+      - GF_INSTALL_PLUGINS=marcusolsson-dynamictext-panel
+      - GF_PANELS_DISABLE_SANITIZE_HTML=true   # <--- DESHABILITADA
     depends_on:
       - influxdb
     restart: unless-stopped
