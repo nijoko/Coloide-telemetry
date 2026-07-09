@@ -30,4 +30,5 @@ venv/
 Thumbs.db
 *.swp
 *.swo
-*~
+*~mosquitto/data/mosquitto.db
+mosquitto/log/mosquitto.log
