@@ -16,7 +16,7 @@ services:
     image: influxdb:2.7
     container_name: influxdb_coloide
     ports:
-      - "8086:8086"
+      - "127.0.0.1:8086:8086"
     environment:
       - INFLUXD_HTTP_BIND_ADDRESS=:8086
       - DOCKER_INFLUXDB_INIT_MODE=setup
@@ -52,7 +52,7 @@ services:
     image: grafana/grafana-oss:latest
     container_name: grafana_coloide
     ports:
-      - "3000:3000"
+      - "127.0.0.13000:3000"
     volumes:
       - grafana-storage:/var/lib/grafana
       - ./grafana-assets:/usr/share/grafana/public/img/custom:ro
