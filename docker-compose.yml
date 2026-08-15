@@ -52,7 +52,7 @@ services:
     image: grafana/grafana-oss:latest
     container_name: grafana_coloide
     ports:
-      - "127.0.0.13000:3000"
+      - "127.0.0.1:3000:3000"
     volumes:
       - grafana-storage:/var/lib/grafana
       - ./grafana-assets:/usr/share/grafana/public/img/custom:ro
