@@ -14,7 +14,7 @@ import (
 
 const queryTemplate = `
 from(bucket: params.bucket)
-	|> range(start: time(v: params.start), stop: time(v: params.stop))
+	|> range(start: time(v: params.inicio), stop: time(v: params.fin))
 	|> filter(fn: (r) => r["_measurement"] == "kinco2")
 	|> filter(fn: (r) => r["topic"] == params.topic)
 	|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")
@@ -46,12 +46,14 @@ func (db *InfluxDB) Close() {
 }
 
 func (db *InfluxDB) GetData(ctx context.Context, topic string, inicio, fin time.Time) (*api.QueryTableResult, error) {
-	result, err := db.queryAPI.QueryWithParams(ctx, queryTemplate, map[string]any{
+	params := map[string]interface{}{
 		"bucket": db.bucket,
+		"inicio": inicio.UTC().Format(time.RFC3339Nano),
+		"fin":    fin.UTC().Format(time.RFC3339Nano),
 		"topic":  topic,
-		"start":  inicio.UTC().Format(time.RFC3339Nano),
-		"stop":   fin.UTC().Format(time.RFC3339Nano),
-	})
+	}
+
+	result, err := db.queryAPI.QueryWithParams(ctx, queryTemplate, params)
 	if err != nil {
 		return nil, fmt.Errorf("query influxdb: %w", err)
 	}
