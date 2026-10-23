@@ -48,3 +48,7 @@ docker-compose.override.yml.*
 
 # Configuración temporal de Grafana
 provisioning/datasources/prize.yaml
+
+grafana-assets/
+grafana-assets/logo-polynatural.png
+grafana-assets/polynatural-color.svg
