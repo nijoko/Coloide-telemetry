@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	influxdb2 "github.com/influxdata/influxdb-client-go/v2"
@@ -13,10 +14,10 @@ import (
 )
 
 const queryTemplate = `
-from(bucket: params.bucket)
-	|> range(start: time(v: params.inicio), stop: time(v: params.fin))
+from(bucket: %s)
+	|> range(start: time(v: %s), stop: time(v: %s))
 	|> filter(fn: (r) => r["_measurement"] == "kinco2")
-	|> filter(fn: (r) => r["topic"] == params.topic)
+	|> filter(fn: (r) => r["topic"] == %s)
 	|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")
 	|> keep(columns: ["_time", "PH", "ORP", "TEMP", "PPM", "VOL"])
 	|> sort(columns: ["_time"])
@@ -46,17 +47,53 @@ func (db *InfluxDB) Close() {
 }
 
 func (db *InfluxDB) GetData(ctx context.Context, topic string, inicio, fin time.Time) (*api.QueryTableResult, error) {
-	params := map[string]interface{}{
-		"bucket": db.bucket,
-		"inicio": inicio.UTC().Format(time.RFC3339Nano),
-		"fin":    fin.UTC().Format(time.RFC3339Nano),
-		"topic":  topic,
-	}
+	query := fmt.Sprintf(queryTemplate,
+		fluxString(db.bucket),
+		fluxString(inicio.UTC().Format(time.RFC3339Nano)),
+		fluxString(fin.UTC().Format(time.RFC3339Nano)),
+		fluxString(topic),
+	)
 
-	result, err := db.queryAPI.QueryWithParams(ctx, queryTemplate, params)
+	result, err := db.queryAPI.Query(ctx, query)
 	if err != nil {
 		return nil, fmt.Errorf("query influxdb: %w", err)
 	}
 
 	return result, nil
+}
+
+func fluxString(value string) string {
+	var b strings.Builder
+	b.WriteByte('"')
+
+	for i := 0; i < len(value); i++ {
+		c := value[i]
+		switch c {
+		case '\\':
+			b.WriteString(`\\`)
+		case '"':
+			b.WriteString(`\"`)
+		case '\n':
+			b.WriteString(`\n`)
+		case '\r':
+			b.WriteString(`\r`)
+		case '\t':
+			b.WriteString(`\t`)
+		case '$':
+			if i+1 < len(value) && value[i+1] == '{' {
+				b.WriteString(`\$`)
+			} else {
+				b.WriteByte(c)
+			}
+		default:
+			if c < 0x20 || c == 0x7f {
+				fmt.Fprintf(&b, `\x%02x`, c)
+			} else {
+				b.WriteByte(c)
+			}
+		}
+	}
+
+	b.WriteByte('"')
+	return b.String()
 }

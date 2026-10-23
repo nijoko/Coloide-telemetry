@@ -6,13 +6,14 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/nijoko/Coloide-telemetry/internal/config"
 )
 
-func TestGetDataSendsFluxParams(t *testing.T) {
+func TestGetDataBuildsFluxQuery(t *testing.T) {
 	requestBodies := make(chan []byte, 1)
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -45,23 +46,45 @@ func TestGetDataSendsFluxParams(t *testing.T) {
 	_ = result.Close()
 
 	var request struct {
-		Query  string            `json:"query"`
-		Params map[string]string `json:"params"`
+		Query  string         `json:"query"`
+		Params map[string]any `json:"params"`
 	}
 	if err := json.Unmarshal(<-requestBodies, &request); err != nil {
 		t.Fatalf("decode request body: %v", err)
 	}
 
-	if request.Params["bucket"] != "polynatural" {
-		t.Errorf("bucket param = %q", request.Params["bucket"])
+	if len(request.Params) != 0 {
+		t.Errorf("expected no params, got %v", request.Params)
 	}
-	if request.Params["topic"] != "kinco2/prueba2" {
-		t.Errorf("topic param = %q", request.Params["topic"])
+	if strings.Contains(request.Query, "params.") {
+		t.Errorf("query must not use unsupported params: %s", request.Query)
 	}
-	if request.Params["inicio"] != "2026-10-01T00:00:00Z" {
-		t.Errorf("inicio param = %q", request.Params["inicio"])
+	if !strings.Contains(request.Query, `from(bucket: "polynatural")`) {
+		t.Errorf("missing bucket: %s", request.Query)
 	}
-	if request.Params["fin"] != "2026-10-02T00:00:00Z" {
-		t.Errorf("fin param = %q", request.Params["fin"])
+	if !strings.Contains(request.Query, `range(start: time(v: "2026-10-01T00:00:00Z"), stop: time(v: "2026-10-02T00:00:00Z"))`) {
+		t.Errorf("missing range: %s", request.Query)
+	}
+	if !strings.Contains(request.Query, `r["topic"] == "kinco2/prueba2"`) {
+		t.Errorf("missing topic filter: %s", request.Query)
+	}
+}
+
+func TestFluxStringEscapesValues(t *testing.T) {
+	tests := []struct {
+		in   string
+		want string
+	}{
+		{`kinco2/prueba2`, `"kinco2/prueba2"`},
+		{`a"b`, `"a\"b"`},
+		{`a\b`, `"a\\b"`},
+		{"a\nb", `"a\nb"`},
+		{`a${b}`, `"a\${b}"`},
+	}
+
+	for _, tt := range tests {
+		if got := fluxString(tt.in); got != tt.want {
+			t.Errorf("fluxString(%q) = %q, want %q", tt.in, got, tt.want)
+		}
 	}
 }
