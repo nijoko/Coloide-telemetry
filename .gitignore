@@ -38,3 +38,13 @@ mosquitto/log/mosquitto.log
 *.svg
 coloide-api/
 coloide-notif/
+# Backups y archivos temporales
+*.bak
+*.bak-*
+
+# Overrides locales de Docker Compose
+docker-compose.override.yml
+docker-compose.override.yml.*
+
+# Configuración temporal de Grafana
+provisioning/datasources/prize.yaml
