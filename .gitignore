@@ -52,3 +52,4 @@ provisioning/datasources/prize.yaml
 grafana-assets/
 grafana-assets/logo-polynatural.png
 grafana-assets/polynatural-color.svg
+*.csv
