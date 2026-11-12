@@ -17,9 +17,17 @@ const queryTemplate = `
 from(bucket: %s)
 	|> range(start: time(v: %s), stop: time(v: %s))
 	|> filter(fn: (r) => r["_measurement"] == "kinco2")
+	|> filter(fn: (r) => r["equipo_id"] == %s)
+	|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")
+	|> sort(columns: ["_time"])
+`
+
+const queryTemplateByTopic = `
+from(bucket: %s)
+	|> range(start: time(v: %s), stop: time(v: %s))
+	|> filter(fn: (r) => r["_measurement"] == "kinco2")
 	|> filter(fn: (r) => r["topic"] == %s)
 	|> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")
-	|> keep(columns: ["_time", "PH", "ORP", "TEMP", "PPM", "VOL"])
 	|> sort(columns: ["_time"])
 `
 
@@ -46,12 +54,20 @@ func (db *InfluxDB) Close() {
 	db.client.Close()
 }
 
-func (db *InfluxDB) GetData(ctx context.Context, topic string, inicio, fin time.Time) (*api.QueryTableResult, error) {
-	query := fmt.Sprintf(queryTemplate,
+func (db *InfluxDB) GetData(ctx context.Context, equipoID string, inicio, fin time.Time) (*api.QueryTableResult, error) {
+	return db.query(ctx, queryTemplate, equipoID, inicio, fin)
+}
+
+func (db *InfluxDB) GetDataByTopic(ctx context.Context, topic string, inicio, fin time.Time) (*api.QueryTableResult, error) {
+	return db.query(ctx, queryTemplateByTopic, topic, inicio, fin)
+}
+
+func (db *InfluxDB) query(ctx context.Context, template, filter string, inicio, fin time.Time) (*api.QueryTableResult, error) {
+	query := fmt.Sprintf(template,
 		fluxString(db.bucket),
 		fluxString(inicio.UTC().Format(time.RFC3339Nano)),
 		fluxString(fin.UTC().Format(time.RFC3339Nano)),
-		fluxString(topic),
+		fluxString(filter),
 	)
 
 	result, err := db.queryAPI.Query(ctx, query)

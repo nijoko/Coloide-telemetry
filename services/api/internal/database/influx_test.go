@@ -39,7 +39,7 @@ func TestGetDataBuildsFluxQuery(t *testing.T) {
 	inicio := time.Date(2026, 10, 1, 0, 0, 0, 0, time.UTC)
 	fin := time.Date(2026, 10, 2, 0, 0, 0, 0, time.UTC)
 
-	result, err := db.GetData(context.Background(), "kinco2/prueba2", inicio, fin)
+	result, err := db.GetData(context.Background(), "REQ-COS-HID1-PSO", inicio, fin)
 	if err != nil {
 		t.Fatalf("get data: %v", err)
 	}
@@ -65,8 +65,11 @@ func TestGetDataBuildsFluxQuery(t *testing.T) {
 	if !strings.Contains(request.Query, `range(start: time(v: "2026-10-01T00:00:00Z"), stop: time(v: "2026-10-02T00:00:00Z"))`) {
 		t.Errorf("missing range: %s", request.Query)
 	}
-	if !strings.Contains(request.Query, `r["topic"] == "kinco2/prueba2"`) {
-		t.Errorf("missing topic filter: %s", request.Query)
+	if !strings.Contains(request.Query, `r["equipo_id"] == "REQ-COS-HID1-PSO"`) {
+		t.Errorf("missing equipo_id filter: %s", request.Query)
+	}
+	if strings.Contains(request.Query, `r["topic"]`) {
+		t.Errorf("equipo_id query must not filter by topic: %s", request.Query)
 	}
 }
 

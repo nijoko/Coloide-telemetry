@@ -66,7 +66,7 @@
                         "name": "efost1yg3fvgga"
                       },
                       "spec": {
-                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -1m) // Busca solo en el último minuto para ser rápido\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"mqtt_consumer\")\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"MAQ001\")    // Filtro por máquina\r\n  |> filter(fn: (r) => r[\"_field\"] == \"ph\")           // Variable a buscar\r\n  |> last()                                           // Trae solo el último dato"
+                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -1m) // Busca solo en el último minuto para ser rápido\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"kinco2\")\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"REQ-COS-HID1-PSO\")    // Filtro por máquina\r\n  |> filter(fn: (r) => r[\"_field\"] == \"PH\")           // Variable a buscar\r\n  |> last()                                           // Trae solo el último dato"
                       }
                     },
                     "refId": "A",
@@ -854,7 +854,7 @@
                         "name": "efost1yg3fvgga"
                       },
                       "spec": {
-                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -1m) // Busca solo en el último minuto para ser rápido\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"mqtt_consumer\")\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"MAQ001\")    // Filtro por máquina\r\n  |> filter(fn: (r) => r[\"_field\"] == \"ppm\")           // Variable a buscar\r\n  |> last()                                           // Trae solo el último dato"
+                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -1m) // Busca solo en el último minuto para ser rápido\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"kinco2\")\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"REQ-COS-HID1-PSO\")    // Filtro por máquina\r\n  |> filter(fn: (r) => r[\"_field\"] == \"CL\")           // Variable a buscar\r\n  |> last()                                           // Trae solo el último dato"
                       }
                     },
                     "refId": "A",
@@ -1208,7 +1208,7 @@
                         "name": "efost1yg3fvgga"
                       },
                       "spec": {
-                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop) // Usa el rango de tiempo del dashboard\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"MAQ001\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"temperature\")\r\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false) // Agrupa para dibujar la línea"
+                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop) // Usa el rango de tiempo del dashboard\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"REQ-COS-HID1-PSO\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"TEMP\")\r\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false) // Agrupa para dibujar la línea"
                       }
                     },
                     "refId": "A",
@@ -1286,7 +1286,7 @@
                         "name": "efost1yg3fvgga"
                       },
                       "spec": {
-                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"MAQ001\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"orp\") // Trae ambas variables juntas\r\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\r\n  |> yield(name: \"mean\")"
+                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"REQ-COS-HID1-PSO\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"ORP\") // Trae ambas variables juntas\r\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\r\n  |> yield(name: \"mean\")"
                       }
                     },
                     "refId": "A",
@@ -1378,7 +1378,7 @@
                   {
                     "matcher": {
                       "id": "byName",
-                      "options": "orp"
+                      "options": "ORP"
                     },
                     "properties": [
                       {
@@ -1393,7 +1393,7 @@
                   {
                     "matcher": {
                       "id": "byName",
-                      "options": "ph"
+                      "options": "PH"
                     },
                     "properties": [
                       {
@@ -1409,7 +1409,7 @@
                     "matcher": {
                       "id": "byName",
                       "scope": "series",
-                      "options": "ph"
+                      "options": "PH"
                     },
                     "properties": [
                       {
@@ -1422,7 +1422,7 @@
                     "matcher": {
                       "id": "byName",
                       "scope": "series",
-                      "options": "orp"
+                      "options": "ORP"
                     },
                     "properties": [
                       {
@@ -1811,7 +1811,7 @@
                         "name": "efost1yg3fvgga"
                       },
                       "spec": {
-                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -15m)\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"mqtt_consumer\")\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"MAQ001\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"mensaje\")\r\n  |> sort(columns: [\"_time\"], desc: true)         // <-- ¡NUEVO! Ordena de más nuevo a más antiguo\r\n  |> keep(columns: [\"_time\", \"_value\"])\r\n  |> rename(columns: {_value: \"Evento\"})"
+                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -15m)\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"kinco2\")\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"REQ-COS-HID1-PSO\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"mensaje\")\r\n  |> sort(columns: [\"_time\"], desc: true)         // <-- ¡NUEVO! Ordena de más nuevo a más antiguo\r\n  |> keep(columns: [\"_time\", \"_value\"])\r\n  |> rename(columns: {_value: \"Evento\"})"
                       }
                     },
                     "refId": "A",
@@ -1909,7 +1909,7 @@
                         "name": "efost1yg3fvgga"
                       },
                       "spec": {
-                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"MAQ001\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"ph\") // Trae ambas variables juntas\r\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\r\n  |> yield(name: \"mean\")"
+                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"REQ-COS-HID1-PSO\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"PH\") // Trae ambas variables juntas\r\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\r\n  |> yield(name: \"mean\")"
                       }
                     },
                     "refId": "A",
@@ -2001,7 +2001,7 @@
                   {
                     "matcher": {
                       "id": "byName",
-                      "options": "orp"
+                      "options": "ORP"
                     },
                     "properties": [
                       {
@@ -2016,7 +2016,7 @@
                   {
                     "matcher": {
                       "id": "byName",
-                      "options": "ph"
+                      "options": "PH"
                     },
                     "properties": [
                       {
@@ -2032,7 +2032,7 @@
                     "matcher": {
                       "id": "byName",
                       "scope": "series",
-                      "options": "ph"
+                      "options": "PH"
                     },
                     "properties": [
                       {
@@ -2045,7 +2045,7 @@
                     "matcher": {
                       "id": "byName",
                       "scope": "series",
-                      "options": "orp"
+                      "options": "ORP"
                     },
                     "properties": [
                       {
@@ -2082,7 +2082,7 @@
                         "name": "efost1yg3fvgga"
                       },
                       "spec": {
-                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -1m) // Busca solo en el último minuto para ser rápido\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"mqtt_consumer\")\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"MAQ001\")    // Filtro por máquina\r\n  |> filter(fn: (r) => r[\"_field\"] == \"orp\")           // Variable a buscar\r\n  |> last()                                           // Trae solo el último dato"
+                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -1m) // Busca solo en el último minuto para ser rápido\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"kinco2\")\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"REQ-COS-HID1-PSO\")    // Filtro por máquina\r\n  |> filter(fn: (r) => r[\"_field\"] == \"ORP\")           // Variable a buscar\r\n  |> last()                                           // Trae solo el último dato"
                       }
                     },
                     "refId": "A",
@@ -2177,7 +2177,7 @@
                         "name": "efost1yg3fvgga"
                       },
                       "spec": {
-                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -1m)\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"MAQ001\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"ph\") // Usamos cualquier campo para verificar pulso\r\n  |> last()"
+                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -1m)\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"REQ-COS-HID1-PSO\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"PH\") // Usamos cualquier campo para verificar pulso\r\n  |> last()"
                       }
                     },
                     "refId": "A",
@@ -2283,7 +2283,7 @@
                         "name": "efost1yg3fvgga"
                       },
                       "spec": {
-                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -1m)\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"mqtt_consumer\")\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"MAQ001\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"system_time\")\r\n  |> last()\r\n  |> keep(columns: [\"_value\"])                     // Conserva solo el valor (el string)\r\n  |> rename(columns: {_value: \"ciclo\"})           // Renombra a un nombre más amigable"
+                        "query": "from(bucket: \"polynatural\")\r\n  |> range(start: -1m)\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"kinco2\")\r\n  |> filter(fn: (r) => r[\"equipo_id\"] == \"REQ-COS-HID1-PSO\")\r\n  |> filter(fn: (r) => r[\"_field\"] == \"system_time\")\r\n  |> last()\r\n  |> keep(columns: [\"_value\"])                     // Conserva solo el valor (el string)\r\n  |> rename(columns: {_value: \"ciclo\"})           // Renombra a un nombre más amigable"
                       }
                     },
                     "refId": "A",
@@ -2806,7 +2806,7 @@
       "hideTimepicker": false,
       "fiscalYearStartMonth": 0
     },
-    "title": "EQUIPO MAQ001",
+    "title": "EQUIPO REQ-COS-HID1-PSO",
     "variables": [],
     "preferences": {
       "layout": {

@@ -11,13 +11,15 @@ import (
 	"strings"
 	"time"
 
+	influxapi "github.com/influxdata/influxdb-client-go/v2/api"
+
 	"github.com/nijoko/Coloide-telemetry/internal/database"
 )
 
 const exportTimeout = 120 * time.Second
 
 var (
-	fieldColumns = []string{"PH", "ORP", "TEMP", "PPM", "VOL"}
+	fieldColumns = []string{"PH", "ORP", "TEMP", "CL", "FUN1", "FUN2", "APA", "FRU", "NVA", "NVC", "VOL", "H2O", "UPT", "EMG", "AGT"}
 	csvHeader    = append([]string{"timestamp"}, fieldColumns...)
 )
 
@@ -27,13 +29,14 @@ type Handler struct {
 
 func (h *Handler) ExportCSV(w http.ResponseWriter, r *http.Request) {
 	params := r.URL.Query()
+	equipoID := strings.TrimSpace(params.Get("equipo_id"))
 	topic := strings.TrimSpace(params.Get("topic"))
 	inicioRaw := strings.TrimSpace(params.Get("inicio"))
 	finRaw := strings.TrimSpace(params.Get("fin"))
 
 	switch {
-	case topic == "":
-		writeJSONError(w, http.StatusBadRequest, "el parámetro 'topic' es obligatorio")
+	case equipoID == "" && topic == "":
+		writeJSONError(w, http.StatusBadRequest, "el parámetro 'equipo_id' es obligatorio (o 'topic' para compatibilidad)")
 		return
 	case inicioRaw == "":
 		writeJSONError(w, http.StatusBadRequest, "el parámetro 'inicio' es obligatorio")
@@ -60,18 +63,28 @@ func (h *Handler) ExportCSV(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	identifier := equipoID
+	if identifier == "" {
+		identifier = topic
+	}
+
 	ctx, cancel := context.WithTimeout(r.Context(), exportTimeout)
 	defer cancel()
 
-	result, err := h.DB.GetData(ctx, topic, inicio, fin)
+	var result *influxapi.QueryTableResult
+	if equipoID != "" {
+		result, err = h.DB.GetData(ctx, equipoID, inicio, fin)
+	} else {
+		result, err = h.DB.GetDataByTopic(ctx, topic, inicio, fin)
+	}
 	if err != nil {
-		slog.Error("influxdb query failed", "topic", topic, "error", err)
+		slog.Error("influxdb query failed", "equipo", identifier, "error", err)
 		writeJSONError(w, http.StatusInternalServerError, "no fue posible consultar los datos")
 		return
 	}
 	defer result.Close()
 
-	filename := fmt.Sprintf("telemetria_%s_%s.csv", sanitize(topic), time.Now().UTC().Format("20060102T150405Z"))
+	filename := fmt.Sprintf("telemetria_%s_%s.csv", sanitize(identifier), time.Now().UTC().Format("20060102T150405Z"))
 	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
 	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=%q", filename))
 	w.Header().Set("Cache-Control", "no-store")
@@ -79,7 +92,7 @@ func (h *Handler) ExportCSV(w http.ResponseWriter, r *http.Request) {
 
 	writer := csv.NewWriter(w)
 	if err := writer.Write(csvHeader); err != nil {
-		slog.Error("failed to write csv header", "topic", topic, "error", err)
+		slog.Error("failed to write csv header", "equipo", identifier, "error", err)
 		return
 	}
 
@@ -93,25 +106,25 @@ func (h *Handler) ExportCSV(w http.ResponseWriter, r *http.Request) {
 		}
 
 		if err := writer.Write(row); err != nil {
-			slog.Error("failed to write csv row", "topic", topic, "rows", rows, "error", err)
+			slog.Error("failed to write csv row", "equipo", identifier, "rows", rows, "error", err)
 			return
 		}
 		rows++
 	}
 
 	if err := result.Err(); err != nil {
-		slog.Error("influxdb stream failed", "topic", topic, "rows", rows, "error", err)
+		slog.Error("influxdb stream failed", "equipo", identifier, "rows", rows, "error", err)
 		return
 	}
 
 	writer.Flush()
 	if err := writer.Error(); err != nil {
-		slog.Error("failed to flush csv", "topic", topic, "rows", rows, "error", err)
+		slog.Error("failed to flush csv", "equipo", identifier, "rows", rows, "error", err)
 		return
 	}
 
 	slog.Info("csv exported",
-		"topic", topic,
+		"equipo", identifier,
 		"inicio", inicio.UTC().Format(time.RFC3339),
 		"fin", fin.UTC().Format(time.RFC3339),
 		"rows", rows,
