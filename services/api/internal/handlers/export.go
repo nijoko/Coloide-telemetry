@@ -55,8 +55,13 @@ func (h *Handler) Export(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) ExportPDF(w http.ResponseWriter, r *http.Request) {
 	equipoID := strings.TrimSpace(queryValue(r, "equipo_id"))
-	if equipoID == "" {
+	topic := strings.TrimSpace(queryValue(r, "topic"))
+	if equipoID == "" && topic == "" {
 		equipoID = "REQ-COS-HID1-PSO"
+	}
+	identifier := equipoID
+	if identifier == "" {
+		identifier = topic
 	}
 
 	fin := time.Now().UTC()
@@ -92,9 +97,17 @@ func (h *Handler) ExportPDF(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), exportTimeout)
 	defer cancel()
 
-	result, err := h.DB.GetData(ctx, equipoID, inicio, fin)
+	var (
+		result *influxapi.QueryTableResult
+		err    error
+	)
+	if equipoID != "" {
+		result, err = h.DB.GetData(ctx, equipoID, inicio, fin)
+	} else {
+		result, err = h.DB.GetDataByTopic(ctx, topic, inicio, fin)
+	}
 	if err != nil {
-		slog.Error("influxdb query failed for pdf", "equipo", equipoID, "error", err)
+		slog.Error("influxdb query failed for pdf", "equipo", identifier, "error", err)
 		writeJSONError(w, http.StatusInternalServerError, "no fue posible consultar los datos")
 		return
 	}
@@ -168,8 +181,8 @@ func (h *Handler) ExportPDF(w http.ResponseWriter, r *http.Request) {
 	}
 	data.Product = strings.TrimSpace(data.Species + " " + data.Variety)
 
-	data = report.BuildFromSamples(data, equipoID, samples)
-	data.VerificationCode = report.VerificationCode(data.Lot, equipoID, samples)
+	data = report.BuildFromSamples(data, identifier, samples)
+	data.VerificationCode = report.VerificationCode(data.Lot, identifier, samples)
 
 	var buf bytes.Buffer
 	if err := report.RenderPDF(&buf, data); err != nil {
@@ -191,7 +204,7 @@ func (h *Handler) ExportPDF(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	slog.Info("pdf report exported", "lote", data.Lot, "equipo", equipoID, "rows", len(samples), "bytes", buf.Len())
+	slog.Info("pdf report exported", "lote", data.Lot, "equipo", identifier, "rows", len(samples), "bytes", buf.Len())
 }
 
 func (h *Handler) exportDelimited(w http.ResponseWriter, r *http.Request, format string) {
