@@ -43,7 +43,8 @@ func run() error {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", handleHealth)
-	mux.HandleFunc("GET /api/exportar", handler.ExportCSV)
+	mux.HandleFunc("GET /api/exportar", handler.Export)
+	mux.HandleFunc("GET /api/reporte", handler.ExportPDF)
 
 	server := &http.Server{
 		Addr:              ":" + cfg.Port,

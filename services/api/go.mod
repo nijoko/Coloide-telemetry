@@ -2,7 +2,10 @@ module github.com/nijoko/Coloide-telemetry
 
 go 1.22.0
 
-require github.com/influxdata/influxdb-client-go/v2 v2.14.0
+require (
+	github.com/go-pdf/fpdf v0.9.0
+	github.com/influxdata/influxdb-client-go/v2 v2.14.0
+)
 
 require (
 	github.com/apapsch/go-jsonmerge/v2 v2.0.0 // indirect
